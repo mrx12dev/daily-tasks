@@ -1,0 +1,82 @@
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-next {
+    animation: slideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-prev {
+    animation: slideInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth entry animation for newly added or moved tasks */
+@keyframes taskFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.task-animate {
+    animation: taskFadeIn 0.16s ease-out forwards;
+}
+
+/* Subtle radial ambient glow in background */
+.ambient-canvas {
+    background-color: #0B0D12;
+    background-image:
+        radial-gradient(circle at 18% 0%, rgba(255, 159, 28, 0.06) 0%, transparent 38%),
+        radial-gradient(circle at 82% 0%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(215, 255, 0, 0.03) 0%, transparent 45%);
+}
+
+/* Smooth dynamic height transition for expandable week viewport */
+#swipeViewport {
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Drag-and-drop visual states */
+.task-dragging {
+    opacity: 0.4;
+    transform: scale(0.95);
+}
+
+.drop-zone-active-morning {
+    background-color: rgba(255, 159, 28, 0.14) !important;
+    box-shadow: inset 0 0 0 1.5px #FF9F1C;
+}
+
+.drop-zone-active-night {
+    background-color: rgba(139, 92, 246, 0.16) !important;
+    box-shadow: inset 0 0 0 1.5px #8B5CF6;
+}
+
+.drop-zone-active-day {
+    box-shadow: inset 0 0 0 2px #D7FF00;
+}
